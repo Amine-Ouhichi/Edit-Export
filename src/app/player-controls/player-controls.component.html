@@ -1,0 +1,16 @@
+<div class="controls-wrapper" [class.disabled]="isDisabled">
+  <button class="play-button" (click)="playPause.emit()" [disabled]="isDisabled">
+    {{ isPlaying ? '❚❚' : '▶' }}
+  </button>
+  <span class="time-display">{{ currentTime | number:'1.1-1' }}s</span>
+  <input 
+    type="range" 
+    class="timeline-slider"
+    [min]="0" 
+    [max]="duration" 
+    step="0.1"
+    [value]="currentTime"
+    (change)="onSliderChange($event)"
+    [disabled]="isDisabled">
+  <span class="time-display">{{ duration | number:'1.1-1' }}s</span>
+</div>

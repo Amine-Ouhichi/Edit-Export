@@ -1,0 +1,14 @@
+<div class="controls-bar">
+  <div class="action-group">
+    <span class="group-label">Ajouter :</span>
+    <button (click)="add.emit('video')">+ Vidéo</button>
+    <button (click)="add.emit('audio')">+ Audio</button>
+    <button (click)="add.emit('image')">+ Image</button>
+    <button (click)="add.emit('text')">+ Texte</button>
+  </div>
+  <div class="action-group">
+    <span class="group-label">Actions :</span>
+    <button (click)="playPause.emit()">{{ isPlaying ? 'Pause' : 'Lecture' }}</button>
+    <button (click)="export.emit()">Exporter</button>
+  </div>
+</div>

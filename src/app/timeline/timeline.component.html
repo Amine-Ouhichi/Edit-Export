@@ -1,0 +1,21 @@
+<div class="timeline-container">
+  <div class="timeline-area" (click)="onTimelineClick($event)">
+    <div class="timeline-tracks">
+      <div *ngFor="let track of timelineData" class="track">
+        <div class="track-label">{{ track.id }}</div>
+        <div class="track-clips">
+          <div 
+            *ngFor="let action of track.actions" 
+            class="clip"
+            [style.left.px]="action.start * scale"
+            [style.width.px]="(action.end - action.start) * scale"
+            [ngClass]="track.id">
+            {{ action.name }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Curseur de lecture -->
+    <div class="playhead" [style.left.px]="currentTime * scale"></div>
+  </div>
+</div>
